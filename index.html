@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Profile - Ishtiaq Hussain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0faf8;
+      --bg-card: #ffffff;
+      --bg-alt: #e8f7f4;
+      --border: #b2dfdb;
+      --teal: #0f766e;
+      --teal-light: #14b8a6;
+      --teal-soft: rgba(20,184,166,0.12);
+      --cyan: #0891b2;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --violet: #7c3aed;
+      --green: #059669;
+      --text-primary: #0f3330;
+      --text-secondary: #3d5a57;
+      --text-muted: #7a9e9b;
+      --shadow: 0 4px 24px rgba(15,118,110,0.10);
+      --shadow-hover: 0 12px 40px rgba(15,118,110,0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* ═══════════ ANIMATED BACKGROUND CANVAS ═══════════ */
+    #bio-canvas {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+    }
+
+    /* ═══════════ HERO ═══════════ */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #0f3330 0%, #0f766e 40%, #0891b2 75%, #0c4a6e 100%);
+      padding: 70px 40px 80px;
+      text-align: center;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Floating math equations in hero */
+    .eq {
+      position: absolute;
+      font-family: 'Fira Code', monospace;
+      color: rgba(255,255,255,0.08);
+      font-size: 0.85rem;
+      white-space: nowrap;
+      animation: floatEq 18s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes floatEq {
+      0% { transform: translateY(100px) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-200px) translateX(30px); opacity: 0; }
+    }
+
+    /* DNA Helix SVG in hero */
+    .dna-container {
+      position: absolute; right: 40px; top: 20px; opacity: 0.18;
+      animation: dnaFloat 6s ease-in-out infinite;
+    }
+    @keyframes dnaFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+    /* Virus particles in hero */
+    .virus-float {
+      position: absolute;
+      animation: virusOrbit linear infinite;
+      opacity: 0.15;
+    }
+    @keyframes virusOrbit {
+      0% { transform: rotate(0deg) translateX(var(--rx)) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(var(--rx)) rotate(-360deg); }
+    }
+
+    .hero-avatar {
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.6);
+      object-fit: cover;
+      margin: 0 auto 20px;
+      display: block;
+      position: relative; z-index: 1;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.25), 0 0 0 6px rgba(255,255,255,0.12);
+    }
+
+    .hero-name {
+      font-size: 2.8rem; font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -1px;
+      position: relative; z-index: 1;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .hero-title {
+      font-size: 0.95rem; color: rgba(255,255,255,0.82);
+      margin-top: 8px; font-weight: 400; letter-spacing: 0.5px;
+      position: relative; z-index: 1;
+    }
+
+    /* Animated R0 display */
+    .hero-r0 {
+      display: inline-flex; align-items: baseline; gap: 6px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border-radius: 8px; padding: 8px 20px;
+      margin-top: 18px; margin-bottom: 8px;
+      font-family: 'Fira Code', monospace;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.88rem;
+      position: relative; z-index: 1;
+      animation: glow 3s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%,100% { box-shadow: 0 0 10px rgba(20,184,166,0.2); }
+      50% { box-shadow: 0 0 30px rgba(20,184,166,0.5); }
+    }
+    .hero-r0 .r0-val { color: #5eead4; font-size: 1.1rem; font-weight: 700; }
+
+    .hero-badges {
+      margin-top: 20px;
+      display: flex; justify-content: center;
+      gap: 10px; flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 18px; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      backdrop-filter: blur(10px);
+    }
+    .badge:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .badge-glass { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); }
+    .badge-solid { background: #5eead4; color: #0f3330; font-weight: 700; }
+
+    /* Curve bottom */
+    .hero-curve {
+      position: absolute; bottom: -1px; left: 0; right: 0;
+      line-height: 0;
+    }
+    .hero-curve svg { display: block; }
+
+    /* ═══════════ LAYOUT ═══════════ */
+    .container { max-width: 920px; margin: 0 auto; padding: 48px 24px 70px; position: relative; z-index: 1; }
+
+    /* ═══════════ SECTION ═══════════ */
+    .section { margin-bottom: 56px; }
+
+    .section-title {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--text-primary);
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 26px;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--cyan));
+    }
+    .section-title .pill {
+      font-size: 0.7rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      color: white; padding: 3px 10px; border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ═══════════ BIO DECORATORS ═══════════ */
+    /* Inline molecule / virus SVG decorators */
+    .section-deco {
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 16px; opacity: 0.55;
+    }
+
+    /* ═══════════ QUOTE ═══════════ */
+    .quote {
+      border-left: 4px solid var(--teal-light);
+      padding: 16px 22px;
+      background: linear-gradient(135deg, rgba(20,184,166,0.07), rgba(8,145,178,0.05));
+      border-radius: 0 12px 12px 0;
+      color: var(--text-secondary);
+      font-style: italic;
+      font-size: 0.95rem; line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .research-intro {
+      color: var(--text-secondary); line-height: 1.85;
+      font-size: 0.95rem; margin-bottom: 22px;
+    }
+    .research-intro strong { color: var(--teal); }
+
+    /* ═══════════ DENGUE LIFECYCLE BANNER ═══════════ */
+    .lifecycle-banner {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; margin: 20px 0 28px;
+      background: linear-gradient(135deg, rgba(15,118,110,0.06), rgba(8,145,178,0.06));
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 16px;
+      overflow: hidden; position: relative;
+    }
+    .lifecycle-step {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px; flex: 1; text-align: center; padding: 0 8px;
+    }
+    .lifecycle-icon { font-size: 2rem; line-height: 1; }
+    .lifecycle-label {
+      font-size: 0.68rem; font-weight: 600; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.6px;
+    }
+    .lifecycle-arrow {
+      color: var(--teal-light); font-size: 1.2rem; flex-shrink: 0;
+      animation: arrowPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes arrowPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+    /* ═══════════ RESEARCH TABLE ═══════════ */
+    .research-table {
+      width: 100%; border-collapse: collapse; font-size: 0.88rem;
+      box-shadow: var(--shadow); border-radius: 12px; overflow: hidden;
+    }
+    .research-table th {
+      text-align: left; padding: 12px 18px;
+      background: linear-gradient(135deg, #0f3330, #0f766e);
+      color: #5eead4; font-weight: 600;
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    .research-table td {
+      padding: 13px 18px; border-bottom: 1px solid var(--border);
+      color: var(--text-secondary); line-height: 1.6;
+      background: var(--bg-card);
+    }
+    .research-table tr:last-child td { border-bottom: none; }
+    .research-table tr:hover td { background: var(--bg-alt); }
+    .research-table td strong { color: var(--text-primary); }
+    .research-table td code {
+      font-family: 'Fira Code', monospace; font-size: 0.82rem;
+      background: rgba(15,118,110,0.1); padding: 2px 7px;
+      border-radius: 5px; color: var(--teal);
+      border: 1px solid rgba(15,118,110,0.2);
+    }
+
+    /* ═══════════ PROJECT CARDS ═══════════ */
+    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media(max-width:700px) { .project-grid { grid-template-columns: 1fr; } }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    }
+    .project-card.card-1::before { background: linear-gradient(90deg, #0f766e, #0891b2); }
+    .project-card.card-2::before { background: linear-gradient(90deg, #0891b2, #7c3aed); }
+
+    /* Background virus watermark on card */
+    .project-card .card-watermark {
+      position: absolute; bottom: -10px; right: -10px;
+      font-size: 6rem; opacity: 0.04; pointer-events: none; line-height: 1;
+    }
+
+    .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+    .project-title { font-size: 1rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
+    .project-title a { color: var(--teal); text-decoration: none; }
+    .project-title a:hover { color: var(--cyan); }
+
+    .project-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tag {
+      font-size: 0.7rem; padding: 3px 10px; border-radius: 20px;
+      font-weight: 600; font-family: 'Fira Code', monospace;
+    }
+    .tag-teal { background: rgba(15,118,110,0.1); color: var(--teal); border: 1px solid rgba(15,118,110,0.2); }
+    .tag-cyan { background: rgba(8,145,178,0.1); color: var(--cyan); border: 1px solid rgba(8,145,178,0.2); }
+    .tag-violet { background: rgba(124,58,237,0.1); color: var(--violet); border: 1px solid rgba(124,58,237,0.2); }
+
+    .project-desc {
+      font-size: 0.87rem; color: var(--text-secondary);
+      line-height: 1.75; margin-bottom: 14px;
+    }
+    .project-desc ul { padding-left: 16px; }
+    .project-desc li { margin-bottom: 5px; }
+    .project-desc code {
+      font-family: 'Fira Code', monospace; font-size: 0.8rem;
+      background: rgba(15,118,110,0.08); padding: 1px 6px;
+      border-radius: 4px; color: var(--teal);
+    }
+
+    .project-finding {
+      display: flex; align-items: flex-start; gap: 8px;
+      background: linear-gradient(135deg, rgba(5,150,105,0.08), rgba(15,118,110,0.06));
+      border: 1px solid rgba(5,150,105,0.2);
+      border-radius: 8px; padding: 10px 14px;
+      font-size: 0.83rem; color: var(--green); line-height: 1.5;
+    }
+
+    /* ═══════════ NS1 / ISV CALLOUT BOX ═══════════ */
+    .science-callout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin-top: 28px;
+    }
+    @media(max-width:600px) { .science-callout { grid-template-columns: 1fr; } }
+
+    .callout-box {
+      border-radius: 12px; padding: 18px;
+      border: 1px solid; position: relative; overflow: hidden;
+    }
+    .callout-box.ns1 {
+      background: linear-gradient(135deg, rgba(217,119,6,0.06), rgba(220,38,38,0.04));
+      border-color: rgba(217,119,6,0.25);
+    }
+    .callout-box.isv {
+      background: linear-gradient(135deg, rgba(124,58,237,0.06), rgba(8,145,178,0.05));
+      border-color: rgba(124,58,237,0.25);
+    }
+    .callout-title {
+      font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+    .callout-box.ns1 .callout-title { color: var(--amber); }
+    .callout-box.isv .callout-title { color: var(--violet); }
+    .callout-body {
+      font-size: 0.82rem; color: var(--text-secondary); line-height: 1.7;
+    }
+    .callout-body code {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem; background: rgba(0,0,0,0.05);
+      padding: 1px 5px; border-radius: 4px;
+    }
+    .callout-icon {
+      position: absolute; bottom: 8px; right: 12px;
+      font-size: 3rem; opacity: 0.07;
+    }
+
+    /* ═══════════ TECH STACK ═══════════ */
+    .tech-group { margin-bottom: 20px; }
+    .tech-group-title {
+      font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--text-muted); margin-bottom: 10px;
+    }
+    .tech-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tech-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 13px; border-radius: 8px;
+      font-size: 0.79rem; font-weight: 600;
+      font-family: 'Fira Code', monospace;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tech-badge:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .tb-teal { background: rgba(15,118,110,0.1); color: var(--teal); border: 1px solid rgba(15,118,110,0.2); }
+    .tb-cyan { background: rgba(8,145,178,0.1); color: var(--cyan); border: 1px solid rgba(8,145,178,0.2); }
+    .tb-violet { background: rgba(124,58,237,0.1); color: var(--violet); border: 1px solid rgba(124,58,237,0.2); }
+    .tb-amber { background: rgba(217,119,6,0.1); color: var(--amber); border: 1px solid rgba(217,119,6,0.2); }
+    .tb-rose { background: rgba(225,29,72,0.1); color: var(--rose); border: 1px solid rgba(225,29,72,0.2); }
+    .tb-slate { background: rgba(61,90,87,0.07); color: var(--text-secondary); border: 1px solid var(--border); }
+
+    /* ═══════════ STATS ═══════════ */
+    .github-img-row {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+    }
+    .github-img-row img {
+      border-radius: 10px; border: 1px solid var(--border);
+      box-shadow: var(--shadow); max-width: 100%;
+    }
+
+    /* ═══════════ CERTIFICATIONS ═══════════ */
+    .cert-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .cert-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 18px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cert-item:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+    .cert-dot {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .cert-dot-1 { background: linear-gradient(135deg, var(--teal), #0891b2); }
+    .cert-dot-2 { background: linear-gradient(135deg, #0891b2, var(--violet)); }
+    .cert-dot-3 { background: linear-gradient(135deg, var(--violet), #ec4899); }
+    .cert-name { font-weight: 600; color: var(--text-primary); font-size: 0.9rem; margin-bottom: 2px; }
+    .cert-org { font-size: 0.78rem; color: var(--text-muted); }
+    .cert-badge {
+      margin-left: auto; font-size: 0.7rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+    }
+    .cert-done { background: rgba(15,118,110,0.1); color: var(--teal); border: 1px solid rgba(15,118,110,0.2); }
+    .cert-live { background: rgba(225,29,72,0.08); color: var(--rose); border: 1px solid rgba(225,29,72,0.2); animation: certPulse 2s ease-in-out infinite; }
+    @keyframes certPulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+    /* ═══════════ DIVIDER ═══════════ */
+    .divider {
+      border: none; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 44px 0;
+    }
+
+    /* ═══════════ FOOTER ═══════════ */
+    .footer {
+      background: linear-gradient(135deg, #0f3330 0%, #0f766e 50%, #0891b2 100%);
+      padding: 40px 24px; text-align: center; position: relative; overflow: hidden;
+    }
+    .footer-quote {
+      font-style: italic; color: rgba(255,255,255,0.8);
+      font-size: 0.9rem; margin-bottom: 18px; line-height: 1.7;
+      font-family: 'Playfair Display', serif;
+      max-width: 600px; margin-left: auto; margin-right: auto; margin-bottom: 18px;
+    }
+    .footer-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50px; padding: 7px 20px;
+      font-size: 0.8rem; color: white; backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ ANIMATED BIOLOGY CANVAS ═══ -->
+<canvas id="bio-canvas"></canvas>
+
+<script>
+// Animated biology particles: virus, mosquito paths, ODE equations
+(function() {
+  const canvas = document.getElementById('bio-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = document.body.scrollHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Virus particle
+  function drawVirus(ctx, x, y, r, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI*2);
+    ctx.stroke();
+    // Spikes
+    for(let i=0;i<8;i++) {
+      const a = (i/8)*Math.PI*2;
+      const x1 = x + Math.cos(a)*r;
+      const y1 = y + Math.sin(a)*r;
+      const x2 = x + Math.cos(a)*(r+5);
+      const y2 = y + Math.sin(a)*(r+5);
+      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x2,y2,2,0,Math.PI*2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // DNA base pair
+  function drawDNA(ctx, x, y, t) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(20,184,166,0.5)';
+    ctx.lineWidth = 1.5;
+    for(let i=0;i<12;i++) {
+      const yy = y + i*14;
+      const w = 24 * Math.sin((i/12)*Math.PI*2 + t);
+      ctx.beginPath(); ctx.moveTo(x-w, yy); ctx.lineTo(x+w, yy);
+      ctx.strokeStyle = i%2===0 ? 'rgba(20,184,166,0.4)' : 'rgba(8,145,178,0.4)';
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Equations to float
+  const eqs = [
+    'dS/dt = μN - βSI/N - μS',
+    'dE/dt = βSI/N - (σ+μ)E',
+    'R₀ = β/(γ+μ)',
+    'dI/dt = σE - (γ+μ)I',
+    'β(t) = β₀&middot;f(T(t))',
+    'R₀_ISV = √(p&middot;σ_v&middot;Nv/(μ_v(μ_v+σ_v)))',
+    'dMₛ/dt = ψA - μᵥMₛ - λ_ISV&middot;Mₛ',
+    'PRCC(Xi,Y)',
+    'dR/dt = γI - μR - ωR',
+    'Next-Generation Matrix',
+  ];
+
+  const particles = [];
+  for(let i=0;i<18;i++) {
+    particles.push({
+      x: Math.random()*3000,
+      y: Math.random()*3000,
+      vx: (Math.random()-0.5)*0.3,
+      vy: (Math.random()-0.5)*0.3,
+      type: Math.random() > 0.5 ? 'virus' : 'eq',
+      r: 6+Math.random()*10,
+      eq: eqs[Math.floor(Math.random()*eqs.length)],
+      color: ['rgba(20,184,166,0.5)','rgba(8,145,178,0.5)','rgba(217,119,6,0.5)','rgba(124,58,237,0.4)'][Math.floor(Math.random()*4)],
+      alpha: 0.3+Math.random()*0.4,
+    });
+  }
+
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    t += 0.015;
+
+    // Draw DNA helixes on the sides
+    for(let y=100; y<H; y+=220) {
+      drawDNA(ctx, 30, y, t + y*0.01);
+      drawDNA(ctx, W-30, y, t + y*0.01 + 1);
+    }
+
+    // Draw particles
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if(p.x < -100) p.x = W+100;
+      if(p.x > W+100) p.x = -100;
+      if(p.y < -100) p.y = H+100;
+      if(p.y > H+100) p.y = -100;
+
+      ctx.save();
+      ctx.globalAlpha = p.alpha * (0.7 + 0.3*Math.sin(t + p.x*0.01));
+      if(p.type === 'virus') {
+        drawVirus(ctx, p.x, p.y, p.r, p.color);
+      } else {
+        ctx.font = '11px Fira Code, monospace';
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.eq, p.x, p.y);
+      }
+      ctx.restore();
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+  window.addEventListener('resize', () => {
+    H = canvas.height = document.body.scrollHeight;
+  });
+})();
+</script>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <!-- floating equations -->
+  <div class="eq" style="left:5%;animation-duration:14s;animation-delay:0s;">dS/dt = μN − β(t)&middot;S&middot;Iᵥ/N</div>
+  <div class="eq" style="left:20%;animation-duration:19s;animation-delay:-5s;">R₀ = √(βₕᵥ&middot;βᵥₕ&middot;Nᵥ/N &middot; σ/(γ+μ) &middot; 1/μᵥ)</div>
+  <div class="eq" style="left:55%;animation-duration:16s;animation-delay:-8s;">PRCC(Xi, Y) = correlation(residuals)</div>
+  <div class="eq" style="left:70%;animation-duration:21s;animation-delay:-3s;">β(t) = β₀&middot;exp(κ&middot;(T(t)−T_ref))</div>
+  <div class="eq" style="left:85%;animation-duration:17s;animation-delay:-12s;">dMᵢₛᵥ/dt = λᵢₛᵥ&middot;Mₛ − μᵥ&middot;Mᵢₛᵥ</div>
+
+  <!-- DNA -->
+  <div class="dna-container">
+    <svg width="50" height="180" viewBox="0 0 50 180">
+      <g stroke="rgba(94,234,212,1)" stroke-width="1.5" fill="none">
+        <path d="M10,0 Q40,45 10,90 Q-20,135 10,180" />
+        <path d="M40,0 Q10,45 40,90 Q70,135 40,180" />
+        <line x1="13" y1="18" x2="37" y2="22" /><line x1="13" y1="36" x2="37" y2="40" />
+        <line x1="13" y1="54" x2="37" y2="50" /><line x1="13" y1="72" x2="37" y2="68" />
+        <line x1="13" y1="90" x2="37" y2="90" /><line x1="13" y1="108" x2="37" y2="112" />
+        <line x1="13" y1="126" x2="37" y2="130" /><line x1="13" y1="144" x2="37" y2="140" />
+        <line x1="13" y1="162" x2="37" y2="158" />
+      </g>
+    </svg>
+  </div>
+
+  <img class="hero-avatar" src="https://avatars.githubusercontent.com/u/54225074?v=4" alt="Ishtiaq Hussain">
+  <div class="hero-name">Ishtiaq Hussain</div>
+  <div class="hero-title">PhD Researcher &nbsp;&middot;&nbsp; Mathematical Epidemiologist &nbsp;&middot;&nbsp; Computational Bioscientist</div>
+
+  <div style="display:flex;justify-content:center;margin-top:16px;position:relative;z-index:1;">
+    <div class="hero-r0">
+      <span>Current Research Focus: ISV Superinfection Exclusion &nbsp;|&nbsp;</span>
+      <span class="r0-val">R₀_ISV &gt; 1</span>
+      <span>&nbsp; threshold = 20.3°C 🌡️</span>
+    </div>
+  </div>
+
+  <div class="hero-badges">
+    <a class="badge badge-glass" href="https://www.linkedin.com/in/ishtiaq-hussainpl/">🔗 LinkedIn</a>
+    <a class="badge badge-glass" href="mailto:ishtiaq.hussain@strath.ac.uk">✉️ Email</a>
+    <a class="badge badge-glass" href="https://ishtiaq.netlify.app/">🌐 Portfolio</a>
+    <a class="badge badge-solid" href="https://pureportal.strath.ac.uk/">🎓 Strathclyde &middot; PhD</a>
+  </div>
+
+  <div class="hero-curve">
+    <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="50">
+      <path d="M0,50 Q360,0 720,25 Q1080,50 1440,0 L1440,50 Z" fill="#f0faf8"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<div class="container">
+
+  <!-- RESEARCH PROFILE -->
+  <div class="section">
+    <div class="section-title">🧬 Research Profile <span class="pill">Computational Epidemiology</span></div>
+
+    <!-- Dengue Lifecycle Banner -->
+    <div class="lifecycle-banner">
+      <div class="lifecycle-step">
+        <div class="lifecycle-icon">🦟</div>
+        <div class="lifecycle-label">Aedes Mosquito</div>
+      </div>
+      <div class="lifecycle-arrow">→</div>
+      <div class="lifecycle-step">
+        <div class="lifecycle-icon">🦠</div>
+        <div class="lifecycle-label">Dengue Virus</div>
+      </div>
+      <div class="lifecycle-arrow">→</div>
+      <div class="lifecycle-step">
+        <div class="lifecycle-icon">💉</div>
+        <div class="lifecycle-label">Human Host</div>
+      </div>
+      <div class="lifecycle-arrow">→</div>
+      <div class="lifecycle-step">
+        <div class="lifecycle-icon">🧬</div>
+        <div class="lifecycle-label">NS1 Protein</div>
+      </div>
+      <div class="lifecycle-arrow">→</div>
+      <div class="lifecycle-step">
+        <div class="lifecycle-icon">🔬</div>
+        <div class="lifecycle-label">ISV Blocking</div>
+      </div>
+      <div class="lifecycle-arrow">→</div>
+      <div class="lifecycle-step">
+        <div class="lifecycle-icon">📊</div>
+        <div class="lifecycle-label">SEIRS Model</div>
+      </div>
+      <div class="lifecycle-arrow">→</div>
+      <div class="lifecycle-step">
+        <div class="lifecycle-icon">💊</div>
+        <div class="lifecycle-label">Intervention</div>
+      </div>
+    </div>
+
+    <div class="quote">
+      Developing rigorous quantitative frameworks at the intersection of mathematical epidemiology, nonlinear dynamical systems, and machine learning - translating complex biological phenomena into actionable public-health intelligence.
+    </div>
+    <p class="research-intro">
+      I am a PhD researcher at the <strong>Strathclyde Institute of Pharmacy and Biomedical Sciences</strong>. My work constructs high-fidelity, mechanistic models of arboviral transmission that embed biological realism - from <strong>Aedes aegypti vector biology</strong> and <strong>dengue virus replication kinetics</strong>, to <strong>insect-specific virus (ISV) superinfection exclusion</strong> - within rigorous mathematical and statistical frameworks.
+    </p>
+
+    <table class="research-table">
+      <thead><tr><th>Research Theme</th><th>Methodology & Techniques</th></tr></thead>
+      <tbody>
+        <tr><td>🦟 <strong>Vector–Host Transmission Dynamics</strong></td><td>Coupled Ross-Macdonald ODE system <code>SEIRS</code>, vectorial capacity, entomological parameters</td></tr>
+        <tr><td>🌡️ <strong>Climate-Driven Epidemiology</strong></td><td>Temperature-dependent <code>β(t)</code>, lagged cross-correlation, Arrhenius thermal forcing</td></tr>
+        <tr><td>🧬 <strong>ISV Superinfection Biology</strong></td><td>Vertical transmission modelling, aquatic larval stage dynamics, <code>R₀_ISV</code> threshold analysis</td></tr>
+        <tr><td>💉 <strong>Intervention Optimisation</strong></td><td>Next-Generation Matrix <code>NGM</code>, Lyapunov stability analysis, PRCC global sensitivity</td></tr>
+        <tr><td>🤖 <strong>AI-Augmented Biological Modelling</strong></td><td>ML parameter estimation, Bayesian inference, digital twin frameworks, surrogate models</td></tr>
+      </tbody>
+    </table>
+
+    <!-- NS1 & ISV Science Callouts -->
+    <div class="science-callout">
+      <div class="callout-box ns1">
+        <div class="callout-icon">🧪</div>
+        <div class="callout-title">🔶 NS1 Protein & Dengue Replication</div>
+        <div class="callout-body">
+          The dengue <strong>NS1 (Non-Structural Protein 1)</strong> is a critical virulence factor secreted by infected host cells. It modulates innate immune evasion by inhibiting complement activation and disrupting endothelial tight junctions - driving the vascular leakage seen in severe dengue haemorrhagic fever. My models incorporate host immune response dynamics linked to <code>NS1</code> titre as a proxy for disease severity progression.
+        </div>
+      </div>
+      <div class="callout-box isv">
+        <div class="callout-icon">🛡️</div>
+        <div class="callout-title">🔷 ISV Superinfection Exclusion</div>
+        <div class="callout-body">
+          <strong>Insect-Specific Viruses (ISVs)</strong> establish persistent infection in mosquito cells and block replication of pathogenic arboviruses through <em>superinfection exclusion (SIE)</em>. This RNA interference-based mechanism suppresses dengue viral load in <em>Aedes aegypti</em> midgut cells. My SEIRS framework models <code>ISV vertical transmission probability (p)</code> and derives the critical <code>R₀_ISV</code> threshold for self-sustaining ISV spread in wild mosquito populations.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- FEATURED PROJECTS -->
+  <div class="section">
+    <div class="section-title">🚀 Featured Research Projects</div>
+    <div class="project-grid">
+
+      <div class="project-card card-1">
+        <div class="card-watermark">🦟</div>
+        <div class="project-title">🦟 <a href="https://github.com/ishhu840/isv-SEIRS">Weather-Driven SEIRS-ISV Dengue Model</a></div>
+        <div class="project-tags">
+          <span class="tag tag-teal">Python</span>
+          <span class="tag tag-cyan">ODE Modelling</span>
+          <span class="tag tag-violet">PRCC Sensitivity</span>
+        </div>
+        <div class="project-desc">
+          A fully mechanistic, climate-driven <strong>SEIRS host–mosquito–ISV coupled system</strong>:
+          <ul>
+            <li>Temperature-lagged <code>β(t)</code> validated vs. 2013–2024 Punjab surveillance data</li>
+            <li>NGM-derived <code>R₀_ISV</code> with ~20.3 °C establishment threshold</li>
+            <li>ISV vertical transmission through modelled aquatic larval stages</li>
+            <li>PRCC global sensitivity analysis across 18 biological parameters</li>
+          </ul>
+        </div>
+        <div class="project-finding">
+          🏆 Pre-season ISV release in March yields maximum dengue burden reduction across all climate scenarios.
+        </div>
+      </div>
+
+      <div class="project-card card-2">
+        <div class="card-watermark">📊</div>
+        <div class="project-title">📊 <a href="https://github.com/ishhu840/SEIR-Modeling-Punjab-Pakistan-March26">SEIR Modelling - Punjab, Pakistan</a></div>
+        <div class="project-tags">
+          <span class="tag tag-teal">Python</span>
+          <span class="tag tag-cyan">SEIR Framework</span>
+          <span class="tag tag-violet">Public Health Analytics</span>
+        </div>
+        <div class="project-desc">
+          A deterministic <strong>SEIR compartmental framework</strong> applied to real outbreak data:
+          <ul>
+            <li>Parameter estimation from empirical epidemic surveillance records</li>
+            <li><code>R₀</code> computation with bootstrapped confidence intervals</li>
+            <li>NPI scenario modelling &amp; counterfactual epidemiological analysis</li>
+            <li>Policy-grade forecasting output for public health decision support</li>
+          </ul>
+        </div>
+        <div class="project-finding">
+          🏆 Bridges biological mechanistic assumptions and real data - translating differential equations into actionable outbreak intelligence.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- TECH STACK -->
+  <div class="section">
+    <div class="section-title">💻 Technical Arsenal</div>
+
+    <div class="tech-group">
+      <div class="tech-group-title">⚗️ Mathematical & Statistical Modelling</div>
+      <div class="tech-badges">
+        <span class="tech-badge tb-teal">🐍 SciPy / ODE Solvers</span>
+        <span class="tech-badge tb-teal">📐 NumPy</span>
+        <span class="tech-badge tb-cyan">📊 R / deSolve</span>
+        <span class="tech-badge tb-violet">∑ Compartmental Models</span>
+        <span class="tech-badge tb-violet">🔢 Bayesian Inference</span>
+        <span class="tech-badge tb-amber">🌡️ Thermal Forcing Models</span>
+      </div>
+    </div>
+
+    <div class="tech-group">
+      <div class="tech-group-title">🤖 Machine Learning & AI</div>
+      <div class="tech-badges">
+        <span class="tech-badge tb-amber">🤖 scikit-learn</span>
+        <span class="tech-badge tb-amber">🧠 TensorFlow</span>
+        <span class="tech-badge tb-rose">🔮 Supervised Learning</span>
+        <span class="tech-badge tb-rose">🌲 XGBoost / Decision Trees</span>
+        <span class="tech-badge tb-violet">🔁 Neural ODEs</span>
+      </div>
+    </div>
+
+    <div class="tech-group">
+      <div class="tech-group-title">📡 Data Engineering & Visualisation</div>
+      <div class="tech-badges">
+        <span class="tech-badge tb-rose">⚡ Streamlit</span>
+        <span class="tech-badge tb-teal">🐼 Pandas</span>
+        <span class="tech-badge tb-slate">📈 Matplotlib / Seaborn</span>
+        <span class="tech-badge tb-cyan">🐳 Docker</span>
+        <span class="tech-badge tb-slate">🗄️ VMware ESXi</span>
+      </div>
+    </div>
+
+    <div class="tech-group">
+      <div class="tech-group-title">🛠️ Software Engineering</div>
+      <div class="tech-badges">
+        <span class="tech-badge tb-amber">☕ Java / Spring Boot</span>
+        <span class="tech-badge tb-teal">🟢 Node.js</span>
+        <span class="tech-badge tb-slate">🍎 Swift</span>
+        <span class="tech-badge tb-rose">🔧 Git</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- GITHUB STATS -->
+  <div class="section">
+    <div class="section-title">📈 GitHub Activity</div>
+    <div class="github-img-row">
+      <img src="https://github-readme-stats.vercel.app/api?username=ishhu840&show_icons=true&hide_border=true&count_private=true&bg_color=f0faf8&title_color=0f766e&icon_color=0891b2&text_color=3d5a57&ring_color=0f766e" alt="GitHub Stats" height="165">
+      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ishhu840&layout=compact&hide_border=true&bg_color=f0faf8&title_color=0f766e&text_color=3d5a57" alt="Top Languages" height="165">
+    </div>
+    <br>
+    <div style="text-align:center;">
+      <img src="https://github-readme-streak-stats.herokuapp.com/?user=ishhu840&hide_border=true&background=f0faf8&ring=0f766e&fire=0891b2&currStreakLabel=0f766e&sideLabels=3d5a57&dates=7a9e9b" alt="Streak" height="165">
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CERTIFICATIONS -->
+  <div class="section">
+    <div class="section-title">🎓 Certifications - University of Oxford</div>
+    <ul class="cert-list">
+      <li class="cert-item">
+        <div class="cert-dot cert-dot-1">📜</div>
+        <div>
+          <div class="cert-name">Infectious Disease Modelling: Mathematical Techniques</div>
+          <div class="cert-org">University of Oxford &nbsp;&middot;&nbsp; Sep – Nov 2025</div>
+        </div>
+        <span class="cert-badge cert-done">✓ Completed</span>
+      </li>
+      <li class="cert-item">
+        <div class="cert-dot cert-dot-2">📜</div>
+        <div>
+          <div class="cert-name">Infectious Disease Modelling: Applied Methods in R</div>
+          <div class="cert-org">University of Oxford &nbsp;&middot;&nbsp; Jan – Mar 2026</div>
+        </div>
+        <span class="cert-badge cert-done">✓ Completed</span>
+      </li>
+      <li class="cert-item">
+        <div class="cert-dot cert-dot-3">📜</div>
+        <div>
+          <div class="cert-name">The Biology of Viral Infections</div>
+          <div class="cert-org">University of Oxford &nbsp;&middot;&nbsp; Apr 2026 – Present</div>
+        </div>
+        <span class="cert-badge cert-live">● Live</span>
+      </li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="footer">
+  <div class="footer-quote">"All models are wrong, but some are useful - the goal is to be useful at the right biological scale."</div>
+  <div class="footer-badge">🦟 🧬 🦠 &nbsp; Always open to discussing mathematical epidemiology, ISV biology &amp; AI-augmented disease modelling &nbsp; 🦠 🧬 🦟</div>
+</div>
+
+</body>
+</html>
